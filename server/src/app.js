@@ -39,8 +39,7 @@ export function hasLink(text) {
 export function createApp({ db, salt, allowedOrigins, adminToken, blocked = [] }) {
   const app = express();
   app.disable('x-powered-by');
-  // Render (and most hosts) put one proxy in front; trust exactly that one,
-  // so req.ip is the visitor and not the proxy, and cannot be spoofed further.
+  // For a host with one proxy in front. Render has two: see visitorIp.
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '2kb' }));
 
@@ -58,14 +57,20 @@ export function createApp({ db, salt, allowedOrigins, adminToken, blocked = [] }
     next();
   });
 
-  const ipHash = (req) => crypto.createHash('sha256').update(`${salt}:${req.ip ?? ''}`).digest('hex').slice(0, 32);
+  // On Render, X-Forwarded-For ends with Cloudflare's own address, so req.ip is
+  // shared by many visitors, and one message would block them all. Cloudflare
+  // puts the visitor in CF-Connecting-IP and overwrites whatever a client sent.
+  const visitorIp = (req) => req.get('cf-connecting-ip') || req.ip || '';
+  const ipHash = (req) => crypto.createHash('sha256').update(`${salt}:${visitorIp(req)}`).digest('hex').slice(0, 32);
   const isBlocked = (text) => {
     const t = text.toLowerCase();
     return blocked.some((w) => w && t.includes(w));
   };
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, commit: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? 'local' });
+  // visitorFrom: which source visitorIp used, to check on the live host. Never the address.
+  app.get('/api/health', (req, res) => {
+    const visitorFrom = req.get('cf-connecting-ip') ? 'cloudflare' : 'proxy';
+    res.json({ ok: true, commit: process.env.RENDER_GIT_COMMIT?.slice(0, 7) ?? 'local', visitorFrom });
   });
 
   /* --- guestbook ----------------------------------------------------------- */

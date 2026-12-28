@@ -170,3 +170,21 @@ test('unknown routes are a JSON 404, never a stack trace', async () => {
   assert.equal(r.status, 404);
   assert.deepEqual(await r.json(), { error: 'not-found' });
 });
+
+/** The headers Render's app sees: the visitor, then the Cloudflare edge that carried them. */
+const viaRender = (visitor, spoofed) => ({
+  'X-Forwarded-For': [spoofed, visitor, '104.22.17.40'].filter(Boolean).join(', '),
+  'CF-Connecting-IP': visitor,
+});
+const note = (headers) => call('/api/messages', { method: 'POST', body: { name: 'Visitor', body: 'Hello' }, headers });
+
+test('behind Cloudflare, one visitor does not use up the limit of another', async () => {
+  assert.equal((await note(viaRender('203.0.113.201'))).status, 201);
+  assert.equal((await note(viaRender('203.0.113.202'))).status, 201);
+});
+
+test('behind Cloudflare, the same visitor is limited, also with a forged X-Forwarded-For', async () => {
+  assert.equal((await note(viaRender('203.0.113.203'))).status, 201);
+  assert.equal((await note(viaRender('203.0.113.203'))).status, 429);
+  assert.equal((await note(viaRender('203.0.113.203', '192.0.2.77'))).status, 429);
+});
