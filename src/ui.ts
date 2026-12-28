@@ -84,6 +84,7 @@ export function createUI(input: Input, achievements: Achievements, mapImage: HTM
     if (CLASSIC_URL) a.href = CLASSIC_URL;
     else a.hidden = true;
   });
+  $('#classic-hint').hidden = !CLASSIC_URL; // no advice to visit a link that is not there
 
   /* --- intro -------------------------------------------------------------- */
   $('#start').addEventListener('click', () => {
@@ -113,10 +114,20 @@ export function createUI(input: Input, achievements: Achievements, mapImage: HTM
     input.enabled = false;
     $<HTMLButtonElement>('#start').focus();
   });
+  // A mouse click leaves the button focused, and the next Enter would press it
+  // again instead of opening a place. Keyboard clicks (detail 0) keep focus.
+  document.querySelectorAll<HTMLButtonElement>('button.tool').forEach((b) =>
+    b.addEventListener('click', (e) => {
+      if (e.detail > 0 && document.activeElement === b) document.querySelector('canvas')?.focus();
+    }),
+  );
   prompt.addEventListener('click', () => promptArea && openCard(promptArea));
   document.querySelectorAll<HTMLButtonElement>('.close').forEach((b) => b.addEventListener('click', () => closeAll()));
 
   /* --- prompt ------------------------------------------------------------- */
+  // Called every frame. The contents are rebuilt only when they change: a mouse
+  // click is lost if the element it started on is replaced before the release.
+  let promptKey = '';
   function showPrompt(area: AreaDef | null) {
     promptArea = area;
     if (!area || openArea) {
@@ -124,6 +135,9 @@ export function createUI(input: Input, achievements: Achievements, mapImage: HTM
       return;
     }
     prompt.hidden = false;
+    const key = `${area.id}/${getLang()}`;
+    if (key === promptKey) return;
+    promptKey = key;
     prompt.innerHTML = `<kbd dir="ltr">Enter</kbd><span>${esc(t(ui.enterPrompt))}</span><b>${esc(t(area.title))}</b>`;
   }
 

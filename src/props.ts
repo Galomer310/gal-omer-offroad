@@ -71,6 +71,8 @@ export interface Props {
   /** Circuit gate centres, in order; gate 0 is start and finish. */
   gates: THREE.Vector3[];
   update(dt: number, near: AreaId | null, time: number, car: THREE.Vector3): void;
+  /** Stack the barrels and crates again. */
+  reset(): void;
 }
 
 export function buildProps(world: RAPIER.World): Props {
@@ -457,6 +459,14 @@ export function buildProps(world: RAPIER.World): Props {
         d.mesh.quaternion.set(r.x, r.y, r.z, r.w);
       }
       if (beacon) (beacon.material as THREE.MeshStandardMaterial).emissiveIntensity = Math.sin(time * 3) > 0.3 ? 2.5 : 0.2;
+    },
+    reset() {
+      for (const d of dynamics) {
+        d.body.setTranslation(d.home, true);
+        d.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
+        d.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+        d.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+      }
     },
   };
 }

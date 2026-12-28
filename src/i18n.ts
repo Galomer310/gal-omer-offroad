@@ -74,6 +74,11 @@ export const ui = {
   lapSubmitHint: { en: 'Stop in the circuit ring to put your time on today’s board', he: 'עצרו בטבעת של המסלול כדי להעלות את הזמן ללוח של היום' },
   gate: { en: 'Gate', he: 'שער' },
   downloadCv: { en: 'Download CV (PDF)', he: 'הורדת קורות חיים (PDF)' },
+  /** The same screen while there is no classic site to link to. */
+  noWebglCv: {
+    en: 'This browser cannot draw the 3D world. My CV has the essentials, and how to reach me:',
+    he: 'הדפדפן הזה לא יכול להציג את העולם התלת-ממדי. בקורות החיים שלי יש את העיקר, וגם איך ליצור קשר:',
+  },
   noWebgl: {
     en: 'This browser cannot draw the 3D world. The classic portfolio has everything:',
     he: 'הדפדפן הזה לא יכול להציג את העולם התלת-ממדי. בפורטפוליו הקלאסי יש הכל:',
@@ -91,7 +96,7 @@ export const keyHelp: [string, Bilingual][] = [
   ['W A S D / ← ↑ → ↓', { en: 'Drive', he: 'נהיגה' }],
   ['Shift', { en: 'Boost', he: 'טורבו' }],
   ['Space', { en: 'Jump', he: 'קפיצה' }],
-  ['B / Ctrl', { en: 'Brake', he: 'בלם' }],
+  ['B', { en: 'Brake', he: 'בלם' }],
   ['Enter', { en: 'Open the place you stopped at', he: 'פתיחת המקום שעצרתם בו' }],
   ['M', { en: 'Map', he: 'מפה' }],
   ['R', { en: 'Back to the nearest place', he: 'חזרה למקום הקרוב' }],

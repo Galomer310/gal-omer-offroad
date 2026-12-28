@@ -111,6 +111,12 @@ export async function startGame(): Promise<void> {
     unlock('time');
   };
 
+  /** Everything that can be knocked over, from the T key or the ↺ button. */
+  const putBack = () => {
+    toys.reset();
+    props.reset();
+  };
+
   const visited = new Set<AreaId>();
   const uiApi = createUI(input, achievements, terrain.mapImage, {
     onStart() {
@@ -123,7 +129,7 @@ export async function startGame(): Promise<void> {
     onRespawn: respawn,
     onTime: () => changeTime(),
     onMusic: () => changeMusic(),
-    onReset: () => toys.reset(),
+    onReset: () => putBack(),
     onAchieve: (id) => unlock(id),
   });
   toast = uiApi.toast;
@@ -172,7 +178,7 @@ export async function startGame(): Promise<void> {
       else if (a === 'map') {
         if (uiApi.toggleMap()) unlock('map');
       } else if (a === 'respawn' && !uiApi.anyOpen()) respawn();
-      else if (a === 'reset') toys.reset();
+      else if (a === 'reset') putBack();
       else if (a === 'time') changeTime();
       else if (a === 'music') changeMusic();
       else if (a === 'interact' && !uiApi.anyOpen() && near) open(areaById(near));

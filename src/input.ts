@@ -21,7 +21,7 @@ export interface Input {
 
 const DRIVE_KEYS = new Set([
   'KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-  'Space', 'ShiftLeft', 'ShiftRight', 'KeyB', 'ControlLeft', 'KeyH',
+  'Space', 'ShiftLeft', 'ShiftRight', 'KeyB', 'KeyH',
 ]);
 
 export function createInput(): Input {
@@ -38,7 +38,7 @@ export function createInput(): Input {
       let throttle = (k('KeyW') || k('ArrowUp') ? 1 : 0) - (k('KeyS') || k('ArrowDown') ? 1 : 0);
       let steer = (k('KeyA') || k('ArrowLeft') ? 1 : 0) - (k('KeyD') || k('ArrowRight') ? 1 : 0);
       let boost = k('ShiftLeft') || k('ShiftRight') || touch.boost;
-      let brake = k('KeyB') || k('ControlLeft') || touch.brake;
+      let brake = k('KeyB') || touch.brake; // not Ctrl: Ctrl+W closes the tab
       let jump = k('Space') || touch.jump;
       throttle += touch.y;
       steer += -touch.x;
@@ -89,7 +89,10 @@ export function createInput(): Input {
     }
     if (DRIVE_KEYS.has(e.code) && state.enabled) e.preventDefault();
     if (!e.repeat) {
-      if (e.code === 'Enter' || e.code === 'NumpadEnter') actions.push('interact');
+      // Enter on a focused button or link already clicks it. Counting it as
+      // "open this place" too would reopen a card the moment ✕ closed it.
+      const onControl = !!(e.target as HTMLElement)?.closest?.('button, a');
+      if ((e.code === 'Enter' || e.code === 'NumpadEnter') && !onControl) actions.push('interact');
       if (e.code === 'KeyM') actions.push('map');
       if (e.code === 'KeyR') actions.push('respawn');
       if (e.code === 'KeyL') actions.push('mute');

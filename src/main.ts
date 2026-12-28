@@ -20,10 +20,11 @@ function showFallback() {
   const f = document.querySelector('#fallback') as HTMLElement;
   (document.querySelector('#loading') as HTMLElement).hidden = true;
   f.hidden = false;
-  f.querySelector('p')!.textContent = t(ui.noWebgl);
+  // Without a classic site to send people to, offer the CV: never a dead button.
+  f.querySelector('p')!.textContent = t(CLASSIC_URL ? ui.noWebgl : ui.noWebglCv);
   const a = f.querySelector('a')!;
-  if (CLASSIC_URL) a.href = CLASSIC_URL;
-  a.textContent = t(ui.classic);
+  a.href = CLASSIC_URL || (getLang() === 'he' ? 'cv/Gal-Omer-CV-he.pdf' : 'cv/Gal-Omer-CV.pdf');
+  a.textContent = t(CLASSIC_URL ? ui.classic : ui.downloadCv);
 }
 
 async function boot() {
