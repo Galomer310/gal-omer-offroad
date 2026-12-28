@@ -22,8 +22,8 @@ export const about: Entry[] = [
       he: 'למדתי כימיה, עברתי לתוכנה דרך בוטקמפ אינטנסיבי ב-2024, ומאז אני בונה — קודם בשתי התמחויות, והיום כמוביל הפיתוח בא.קרן פסגות. את רוב מה שאני יודע למדתי מבניית דברים שאנשים משתמשים בהם, ומתיקון שלהם כשהם נשברו.',
     },
     facts: [
-      { k: 'FINISHED', v: { en: 'Fourteen projects, all still reachable.', he: 'ארבעה-עשר פרויקטים, כולם עדיין נגישים.' } },
-      { k: 'IN PRODUCTION', v: { en: 'Five — municipal school transport, patient taxi coordination, bus trip intake, the company’s BI, and a client’s order management.', he: 'חמישה — הסעות עירוניות, תיאום מוניות למטופלים, קליטת הזמנות אוטובוסים, ה-BI של החברה, וניהול הזמנות של לקוח.' } },
+      { k: 'FINISHED', v: { en: 'Sixteen projects, from bootcamp exercises to systems in daily use.', he: 'שישה-עשר פרויקטים, מתרגילי בוטקמפ ועד מערכות בשימוש יומי.' } },
+      { k: 'IN PRODUCTION', v: { en: 'Six — municipal school transport, patient taxi coordination, bus trip intake, the company’s BI and website, and a client’s order management.', he: 'שישה — הסעות עירוניות, תיאום מוניות למטופלים, קליטת הזמנות אוטובוסים, ה-BI והאתר של החברה, וניהול הזמנות של לקוח.' } },
       { k: 'WHAT DRIVES ME', v: { en: 'Problems I do not yet know how to solve. Most of the work on this page started that way.', he: 'בעיות שאני עוד לא יודע איך לפתור. רוב העבודה בדף הזה התחילה ככה.' } },
     ],
   },
@@ -38,7 +38,7 @@ export const about: Entry[] = [
       he: 'אני מוביל את הפיתוח בא.קרן פסגות. שלושה אנשים עובדים איתי — שני מתכנתים על מוצרים שונים, וסדרן שמתאם כל יום נסיעות מוניות למטופלי משרד הביטחון. אני עדיין כותב קוד כל יום; זה שומר אותי קרוב לבעיות שהצוות פותר.',
     },
     facts: [
-      { k: 'NOW', v: { en: 'Vice President, A. Keren Psagot — responsible for four production systems and the team that builds and runs them.', he: 'סמנכ״ל, א.קרן פסגות — אחראי על ארבע מערכות בייצור ועל הצוות שבונה ומפעיל אותן.' } },
+      { k: 'NOW', v: { en: 'Vice President, A. Keren Psagot — responsible for five production systems and the team that builds and runs them.', he: 'סמנכ״ל, א.קרן פסגות — אחראי על חמש מערכות בייצור ועל הצוות שבונה ומפעיל אותן.' } },
       { k: 'BEFORE', v: { en: 'Two full-stack internships: TLV Tech (Python, AWS, data extraction) and Asaf Media, where I built Manisr.', he: 'שתי התמחויות פול-סטאק: TLV Tech (פייתון, AWS, חילוץ נתונים) ואסף מדיה, שם בניתי את Manisr.' } },
       { k: 'LEARNED', v: { en: 'Leading is mostly about making the team’s work easier: clear decisions, written down, and being there when something breaks.', he: 'להוביל זה בעיקר להקל על העבודה של הצוות: החלטות ברורות, כתובות, ולהיות שם כשמשהו נשבר.' } },
     ],
