@@ -45,7 +45,7 @@ export const AREAS: AreaDef[] = [
       en: 'Where I work today: the systems the company runs on, and the team that builds them.',
       he: 'איפה שאני עובד היום: המערכות שהחברה רצה עליהן, והצוות שבונה אותן.',
     },
-    entries: ['internship', 'kiryat-ata', 'shikum-psagot', 'trip-intake', 'psagot-bi'],
+    entries: ['internship', 'kiryat-ata', 'shikum-psagot', 'trip-intake', 'hasaot-website', 'psagot-bi'],
   },
   {
     id: 'projects',

@@ -23,8 +23,8 @@ export const projects: Entry[] = [
     status: 'production',
     buckets: ['running', 'all'],
     summary: {
-      en: 'A planning pipeline and a dispatch system for a real municipal operation: 461 children, 30 vehicles, 46 institutions, two directions a day. Drivers and escorts work from an Android and iPhone app, parents get a private page that tells them when to step out, and the municipality sees every route without seeing a child’s details.',
-      he: 'צינור תכנון ומערכת מוקד למערך עירוני אמיתי: 461 ילדים, 30 רכבים, 46 מוסדות, שני כיוונים ביום. נהגים ומלוות עובדים מאפליקציה לאנדרואיד ולאייפון, הורים מקבלים דף פרטי שאומר להם מתי לצאת, והעירייה רואה כל מסלול בלי לראות פרטים של ילד.',
+      en: 'A planning pipeline and a dispatch system for a real municipal operation: 461 children, 30 vehicles, 53 institutions, two directions a day. Drivers and escorts work from an Android and iPhone app, parents get a private page that tells them when to step out, and the municipality sees every route without seeing a child’s details.',
+      he: 'צינור תכנון ומערכת מוקד למערך עירוני אמיתי: 461 ילדים, 30 רכבים, 53 מוסדות, שני כיוונים ביום. נהגים ומלוות עובדים מאפליקציה לאנדרואיד ולאייפון, הורים מקבלים דף פרטי שאומר להם מתי לצאת, והעירייה רואה כל מסלול בלי לראות פרטים של ילד.',
     },
     facts: [
       {
@@ -44,8 +44,8 @@ export const projects: Entry[] = [
       {
         k: 'EVIDENCE',
         v: {
-          en: '816 tests in 24 suites · every planning rule re-verified on every plan, 0 failing · the morning plan solves in 4 seconds instead of 57, and gives the same plan every run.',
-          he: '816 בדיקות ב-24 חבילות · כל מגבלת תכנון נבדקת מחדש על כל תוכנית, 0 כשלים · תכנון הבוקר נפתר ב-4 שניות במקום 57, ונותן אותה תוכנית בכל הרצה.',
+          en: 'More than 1,600 checks in 39 suites · every planning rule re-verified on every plan, 0 failing · the morning plan solves in 4 seconds instead of 57, and gives the same plan every run.',
+          he: 'יותר מ-1,600 בדיקות ב-39 חבילות · כל מגבלת תכנון נבדקת מחדש על כל תוכנית, 0 כשלים · תכנון הבוקר נפתר ב-4 שניות במקום 57, ונותן אותה תוכנית בכל הרצה.',
         },
       },
     ],
@@ -121,12 +121,12 @@ export const projects: Entry[] = [
   {
     id: 'trip-intake',
     name: 'Bus Trip Intake',
-    meta: 'A. Keren Psagot · Python · Flask · Claude API · WhatsApp Cloud API · Microsoft Graph',
+    meta: 'A. Keren Psagot · Python · Flask · Claude API · WhatsApp Cloud API · Microsoft Graph · ElevenLabs',
     status: 'production',
     buckets: ['running', 'all'],
     summary: {
-      en: 'How the bus department takes an order. A client writes by email or on WhatsApp; Claude reads the thread and its attachments into a draft; the client confirms on a form, signs the terms on screen, and the order leaves as an import file for the dispatch system.',
-      he: 'איך מחלקת האוטובוסים מקבלת הזמנה. לקוח כותב במייל או ב-WhatsApp; Claude קורא את השרשור והקבצים המצורפים לטיוטה; הלקוח מאשר בטופס, חותם על התנאים במסך, וההזמנה יוצאת כקובץ ייבוא למערכת הסידור.',
+      en: 'How the bus department takes an order. A client writes by email or on WhatsApp; Claude reads the thread and its attachments into a draft; the client confirms on a form, signs the terms on screen, and the order leaves as an import file for the dispatch system. A WhatsApp bot collects price requests, a voice agent answers the phone, and clients can pay by card.',
+      he: 'איך מחלקת האוטובוסים מקבלת הזמנה. לקוח כותב במייל או ב-WhatsApp; Claude קורא את השרשור והקבצים המצורפים לטיוטה; הלקוח מאשר בטופס, חותם על התנאים במסך, וההזמנה יוצאת כקובץ ייבוא למערכת הסידור. בוט WhatsApp אוסף בקשות מחיר, סוכנת קולית עונה לטלפון, ואפשר לשלם בכרטיס אשראי.',
     },
     facts: [
       {
@@ -146,11 +146,46 @@ export const projects: Entry[] = [
       {
         k: 'EVIDENCE',
         v: {
-          en: 'The department takes real orders through it · 320 tests, with a fake Claude and a fake mailbox so they run offline.',
-          he: 'המחלקה מקבלת דרכה הזמנות אמיתיות · 320 בדיקות, עם Claude מדומה ותיבת דואר מדומה כך שהן רצות בלי רשת.',
+          en: 'The department takes real orders through it · 657 tests, with a fake Claude and a fake mailbox so they run offline.',
+          he: 'המחלקה מקבלת דרכה הזמנות אמיתיות · 657 בדיקות, עם Claude מדומה ותיבת דואר מדומה כך שהן רצות בלי רשת.',
         },
       },
     ],
+  },
+  {
+    id: 'hasaot-website',
+    name: 'hasaot.co.il',
+    meta: 'A. Keren Psagot · React · TypeScript · three.js · FastAPI · PostgreSQL',
+    status: 'production',
+    buckets: ['running', 'all'],
+    summary: {
+      en: 'The company’s public website. The home page is one continuous 3D bus ride told by scrolling: past the services, through the fleet, down a map of the country, and up to the order button. The other pages share the same look.',
+      he: 'האתר הציבורי של החברה. עמוד הבית הוא נסיעת אוטובוס רציפה בתלת-ממד שמתקדמת עם הגלילה: דרך השירותים, הצי ומפת הארץ, ועד כפתור ההזמנה. שאר העמודים באותו מראה.',
+    },
+    facts: [
+      {
+        k: 'WHY IT IS HARD',
+        v: {
+          en: 'A 3D page still has to work as a website: real text for search engines, a lighter version for phones, and a still version for anyone who prefers no motion.',
+          he: 'עמוד בתלת-ממד עדיין צריך לעבוד כאתר: טקסט אמיתי למנועי חיפוש, גרסה קלה לטלפון, וגרסה ללא תנועה למי שמעדיף.',
+        },
+      },
+      {
+        k: 'WHAT I OWN',
+        v: {
+          en: 'The new look and the 3D ride, built in December 2026. The platform and the page texts are shared work with the team.',
+          he: 'המראה החדש והנסיעה בתלת-ממד, שנבנו בדצמבר 2026. הפלטפורמה והטקסטים הם עבודה משותפת עם הצוות.',
+        },
+      },
+      {
+        k: 'EVIDENCE',
+        v: {
+          en: 'Live, and the way new customers find the company.',
+          he: 'באוויר, והדרך שבה לקוחות חדשים מוצאים את החברה.',
+        },
+      },
+    ],
+    links: { live: 'https://hasaot.co.il' },
   },
   {
     id: 'magani',
@@ -215,14 +250,52 @@ export const projects: Entry[] = [
     },
   },
   {
+    id: 'offroad-portfolio',
+    name: 'Off-road Portfolio',
+    meta: 'TypeScript · three.js · Rapier · Web Audio · Express · PostgreSQL',
+    status: 'live',
+    buckets: ['running', 'all'],
+    summary: {
+      en: 'My portfolio as a place you drive through: a small desert, an off-road buggy, and a stop for every part of my work. It has a playground, a guestbook, a daily lap board and four original pieces of music.',
+      he: 'הפורטפוליו שלי כמקום שנוסעים בו: מדבר קטן, באגי שטח, ותחנה לכל חלק בעבודה שלי. יש בו מגרש משחקים, ספר אורחים, לוח הקפות יומי וארבע יצירות מוזיקה מקוריות.',
+    },
+    facts: [
+      {
+        k: 'WHY IT IS HARD',
+        v: {
+          en: 'Making the car feel soft without letting it roll over. The body sway is drawn on top of the physics, so it looks loose and still drives steadily.',
+          he: 'לגרום לרכב להרגיש רך בלי שיתהפך. התנודה של המרכב מצוירת מעל הפיזיקה, כך שהוא נראה משוחרר ועדיין נוסע יציב.',
+        },
+      },
+      {
+        k: 'WHAT I OWN',
+        v: {
+          en: 'All of it. Every model is built in code and the music is generated in the browser.',
+          he: 'הכל. כל המודלים נבנים בקוד, והמוזיקה נוצרת בדפדפן.',
+        },
+      },
+      {
+        k: 'EVIDENCE',
+        v: {
+          en: 'Live, with open code. A test drives a real browser and measures the sound that comes out.',
+          he: 'באוויר, עם קוד פתוח. בדיקה מפעילה דפדפן אמיתי ומודדת את הצליל שיוצא.',
+        },
+      },
+    ],
+    links: {
+      live: 'https://gal-omer-offroad.onrender.com',
+      code: 'https://github.com/Galomer310/gal-omer-offroad',
+    },
+  },
+  {
     id: 'investments',
     name: 'Investments',
     meta: 'Formerly Stock Tracker · TypeScript · Express · Neon PostgreSQL · React · Redux',
     status: 'live',
     buckets: ['running', 'all'],
     summary: {
-      en: 'A social investing game. Each player runs up to three virtual portfolios at real market prices, writes down why they made every trade, and is ranked, followed and measured against the S&P 500 and the Nasdaq. It began as my bootcamp final project and has been rebuilt since.',
-      he: 'משחק השקעות חברתי. כל שחקן מנהל עד שלושה תיקים וירטואליים במחירי שוק אמיתיים, כותב למה ביצע כל עסקה, ומדורג, נעקב ונמדד מול S&P 500 והנאסד״ק. התחיל כפרויקט הגמר שלי בבוטקמפ ונבנה מחדש מאז.',
+      en: 'A social investing game. Each player runs up to three virtual portfolios at real market prices, writes down why they made every trade, and is ranked, followed and measured against the S&P 500 and the Nasdaq, with monthly leagues in the Arena. It began as my bootcamp final project and has been rebuilt since.',
+      he: 'משחק השקעות חברתי. כל שחקן מנהל עד שלושה תיקים וירטואליים במחירי שוק אמיתיים, כותב למה ביצע כל עסקה, ומדורג, נעקב ונמדד מול S&P 500 והנאסד״ק, עם ליגות חודשיות בזירה. התחיל כפרויקט הגמר שלי בבוטקמפ ונבנה מחדש מאז.',
     },
     facts: [
       {
@@ -235,15 +308,15 @@ export const projects: Entry[] = [
       {
         k: 'WHAT I OWN',
         v: {
-          en: 'All of it: the product spec, the performance engine, the API and the app.',
-          he: 'הכל: אפיון המוצר, מנוע הביצועים, ה-API והאפליקציה.',
+          en: 'The product spec, the performance engine and most of the API and app. The Arena and the current design were built by a partner on the project.',
+          he: 'אפיון המוצר, מנוע הביצועים ורוב ה-API והאפליקציה. את הזירה ואת העיצוב הנוכחי בנה שותף לפרויקט.',
         },
       },
       {
         k: 'EVIDENCE',
         v: {
-          en: '354 tests. Trades execute at the server’s own quote; any price a client sends is ignored.',
-          he: '354 בדיקות. עסקאות מתבצעות במחיר שהשרת עצמו מושך; מחיר שהלקוח שולח נזרק.',
+          en: '375 backend tests. Trades execute at the server’s own quote; any price a client sends is ignored.',
+          he: '375 בדיקות בצד השרת. עסקאות מתבצעות במחיר שהשרת עצמו מושך; מחיר שהלקוח שולח נזרק.',
         },
       },
     ],
@@ -335,12 +408,12 @@ export const projects: Entry[] = [
   {
     id: 'weekend-warrior',
     name: 'Weekend Warrior',
-    meta: 'TypeScript · Express · Drizzle · PostgreSQL · React · three.js',
+    meta: 'TypeScript · Express · Drizzle · PostgreSQL · React · three.js · Capacitor',
     status: 'private',
     buckets: ['all'],
     summary: {
-      en: 'A private app for two off-road riders: the bikes, the gear, maintenance due by distance or by date, and the documents that go with them. It ends in a 3D garage where each rider’s bike and gear appear in their own colours.',
-      he: 'אפליקציה פרטית לשני רוכבי שטח: האופנועים, הציוד, טיפולים שמגיעים לפי קילומטרים או לפי תאריך, והמסמכים שהולכים איתם. בסוף יש מוסך תלת-ממדי שבו האופנוע והציוד של כל רוכב מופיעים בצבעים שלו.',
+      en: 'A private app for two off-road riders: the bikes, the gear, maintenance due by distance or by date, and the documents that go with them. A 3D garage shows each rider’s bike and gear, a test ride runs on three motocross tracks, and on a trip each rider sees the other on a topographic map.',
+      he: 'אפליקציה פרטית לשני רוכבי שטח: האופנועים, הציוד, טיפולים שמגיעים לפי קילומטרים או לפי תאריך, והמסמכים שהולכים איתם. במוסך תלת-ממדי מופיעים האופנוע והציוד של כל רוכב, נסיעת מבחן רצה על שלושה מסלולי מוטוקרוס, ובטיול כל רוכב רואה את השני על מפה טופוגרפית.',
     },
     facts: [
       {
@@ -360,8 +433,8 @@ export const projects: Entry[] = [
       {
         k: 'EVIDENCE',
         v: {
-          en: 'Built and tested stage by stage, with database tests in CI. Private code — happy to walk through it.',
-          he: 'נבנה ונבדק שלב אחר שלב, עם בדיקות מסד ב-CI. קוד פרטי — אשמח להדגים.',
+          en: 'Built and tested stage by stage, with nearly 200 tests and the database ones in CI. The Android app is written and not yet released. Private code — happy to walk through it.',
+          he: 'נבנה ונבדק שלב אחר שלב, עם כמעט 200 בדיקות, ובדיקות המסד רצות ב-CI. אפליקציית האנדרואיד כתובה ועוד לא שוחררה. קוד פרטי — אשמח להדגים.',
         },
       },
     ],

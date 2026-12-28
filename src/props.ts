@@ -166,9 +166,9 @@ export function buildProps(world: RAPIER.World): Props {
   {
     const p = AREA_POS.akeren;
     const out = outward(p);
-    const systems = ['kiryat-ata', 'shikum-psagot', 'trip-intake', 'psagot-bi'];
+    const systems = ['kiryat-ata', 'shikum-psagot', 'trip-intake', 'hasaot-website', 'psagot-bi'];
     systems.forEach((id, i) => {
-      const a = out + (i - 1.5) * 0.55;
+      const a = out + (i - (systems.length - 1) / 2) * 0.5;
       const x = p.x + Math.cos(a) * 17;
       const z = p.z + Math.sin(a) * 17;
       const b = new THREE.Group();
