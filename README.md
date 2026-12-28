@@ -34,7 +34,7 @@ say "offline". Deploying: see [DEPLOY.md](DEPLOY.md) (Render Blueprint + Neon).
 | W A S D / arrows | joystick | left stick, RT / LT | drive |
 | Shift | Boost | B | boost |
 | Space | Jump | A | jump |
-| B / Ctrl | Brake | X | brake |
+| B | Brake | X | brake |
 | Enter | tap the prompt | Y | open the place you stopped in |
 | M | M button | Select | map |
 | R | R button | Start | back to the nearest place |

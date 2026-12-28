@@ -156,6 +156,8 @@ kbd {
 #card-body { overflow: auto; padding: 26px 24px 28px; }
 #card-body h2 { margin: 2px 0 6px; color: var(--navy); font-size: 26px; }
 #card-body .eyebrow { margin: 0; color: var(--muted); letter-spacing: 0; text-transform: none; font-weight: 400; }
+/* The path is left-to-right text; in Hebrew keep it on the right, clear of ✕. */
+[dir='rtl'] #card-body > .eyebrow { text-align: right; }
 .lead { color: var(--muted); line-height: 1.5; margin: 0 0 14px; }
 .entry { border-top: 1px solid var(--line); padding: 14px 0 6px; }
 .entry header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
