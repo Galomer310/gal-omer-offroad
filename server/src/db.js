@@ -46,6 +46,10 @@ export async function openDb(url = process.env.DATABASE_URL) {
       // Neon requires TLS; a local Postgres usually does not offer it.
       ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true },
     });
+    // Neon closes idle connections (when it suspends, or on maintenance). The pool
+    // has already dropped the client and opens a new one on the next query, but
+    // without a listener this event is an uncaught error that ends the process.
+    pool.on('error', (err) => console.error('idle database connection lost:', err.message));
     await pool.query(SCHEMA);
     return { query: (sql, params) => pool.query(sql, params), close: () => pool.end() };
   }
