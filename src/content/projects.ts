@@ -225,8 +225,8 @@ export const projects: Entry[] = [
     id: 'manisr',
     name: 'Manisr',
     meta: 'Built at Asaf Media · React · TypeScript · Node · PostgreSQL',
-    status: 'live',
-    buckets: ['running', 'all'],
+    status: 'code',
+    buckets: ['all'],
     summary: {
       en: 'A food-sharing platform connecting people with extra food to people who need it. Authentication, meal uploads, reservations and live chat.',
       he: 'פלטפורמת שיתוף מזון שמחברת בין מי שיש לו עודפים למי שצריך. אימות, העלאת מנות, הזמנות וצ׳אט חי.',
@@ -241,10 +241,9 @@ export const projects: Entry[] = [
       },
       { k: 'WHAT I OWN', v: { en: 'Full stack — schema, API and UI.', he: 'פול-סטאק — סכימה, API וממשק.' } },
       { k: 'CONTEXT', v: { en: 'Built during my internship at Asaf Media, Feb–Apr 2025. My first project for a real organisation.', he: 'נבנה במהלך ההתמחות באסף מדיה, פברואר–אפריל 2025. הפרויקט הראשון שלי עבור ארגון אמיתי.' } },
-      { k: 'EVIDENCE', v: { en: 'Live, with a video walkthrough.', he: 'חי, עם סרטון הדגמה.' } },
+      { k: 'EVIDENCE', v: { en: 'Open code and a video walkthrough.', he: 'קוד פתוח וסרטון הדגמה.' } },
     ],
     links: {
-      live: 'https://manisr.onrender.com',
       code: 'https://github.com/Galomer310/ManisR-frontend',
       video: 'https://youtu.be/xZTdfzBigZU',
     },
@@ -291,8 +290,8 @@ export const projects: Entry[] = [
     id: 'investments',
     name: 'Investments',
     meta: 'Formerly Stock Tracker · TypeScript · Express · Neon PostgreSQL · React · Redux',
-    status: 'live',
-    buckets: ['running', 'all'],
+    status: 'code',
+    buckets: ['all'],
     summary: {
       en: 'A social investing game. Each player runs up to three virtual portfolios at real market prices, writes down why they made every trade, and is ranked, followed and measured against the S&P 500 and the Nasdaq, with monthly leagues in the Arena. It began as my bootcamp final project and has been rebuilt since.',
       he: 'משחק השקעות חברתי. כל שחקן מנהל עד שלושה תיקים וירטואליים במחירי שוק אמיתיים, כותב למה ביצע כל עסקה, ומדורג, נעקב ונמדד מול S&P 500 והנאסד״ק, עם ליגות חודשיות בזירה. התחיל כפרויקט הגמר שלי בבוטקמפ ונבנה מחדש מאז.',
@@ -321,7 +320,6 @@ export const projects: Entry[] = [
       },
     ],
     links: {
-      live: 'https://stocktrack-frontend-u3br.onrender.com',
       code: 'https://github.com/Galomer310/StockTracker-backend',
     },
   },
@@ -465,7 +463,7 @@ export const projects: Entry[] = [
     id: 'recipe-finder',
     name: 'Recipe Finder',
     meta: 'React · Redux · Spoonacular API',
-    status: 'live',
+    status: 'code',
     buckets: ['all'],
     summary: {
       en: 'Enter what is in the fridge, get something to cook. Ingredient search, dietary filters and pagination over a third-party API.',
@@ -474,10 +472,9 @@ export const projects: Entry[] = [
     facts: [
       { k: 'WHY IT IS HARD', v: { en: 'Paginating an API that does not paginate well.', he: 'עימוד מעל API שלא באמת תומך בעימוד.' } },
       { k: 'WHAT I OWN', v: { en: 'Full stack.', he: 'פול-סטאק.' } },
-      { k: 'EVIDENCE', v: { en: 'Live, with a video walkthrough.', he: 'חי, עם סרטון הדגמה.' } },
+      { k: 'EVIDENCE', v: { en: 'Open code and a video walkthrough.', he: 'קוד פתוח וסרטון הדגמה.' } },
     ],
     links: {
-      live: 'https://recipe-finder-frontend-wzop.onrender.com',
       code: 'https://github.com/Galomer310/recipe_finder_frontend',
       video: 'https://www.youtube.com/watch?v=iE7zy6EqTCw',
     },
@@ -486,7 +483,7 @@ export const projects: Entry[] = [
     id: 'story-sharing',
     name: 'Story Sharing',
     meta: 'React · Redux · Node · PostgreSQL',
-    status: 'live',
+    status: 'code',
     buckets: ['all'],
     summary: {
       en: 'A social platform for writing, sharing and reading stories.',
@@ -495,10 +492,9 @@ export const projects: Entry[] = [
     facts: [
       { k: 'WHY IT IS HARD', v: { en: 'Modelling authorship and visibility in the schema.', he: 'מידול בעלות על תוכן ונראות בסכימה.' } },
       { k: 'WHAT I OWN', v: { en: 'Full stack.', he: 'פול-סטאק.' } },
-      { k: 'EVIDENCE', v: { en: 'Live, with a video walkthrough.', he: 'חי, עם סרטון הדגמה.' } },
+      { k: 'EVIDENCE', v: { en: 'Open code and a video walkthrough.', he: 'קוד פתוח וסרטון הדגמה.' } },
     ],
     links: {
-      live: 'https://story-sharing-site.onrender.com',
       code: 'https://github.com/Galomer310/Story_Sharing',
       video: 'https://www.youtube.com/watch?v=n3H7QsP6v_0',
     },
