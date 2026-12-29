@@ -159,8 +159,8 @@ export const projects: Entry[] = [
     status: 'production',
     buckets: ['running', 'all'],
     summary: {
-      en: 'The company’s public website. The home page is one continuous 3D bus ride told by scrolling: past the services, through the fleet, down a map of the country, and up to the order button. The other pages share the same look.',
-      he: 'האתר הציבורי של החברה. עמוד הבית הוא נסיעת אוטובוס רציפה בתלת-ממד שמתקדמת עם הגלילה: דרך השירותים, הצי ומפת הארץ, ועד כפתור ההזמנה. שאר העמודים באותו מראה.',
+      en: 'The company’s public website, rebuilt from an old WordPress site with its own content management. The home page is one continuous 3D bus ride told by scrolling: past the services, through the fleet, down a map of the country, and up to the order button. The other pages share the same look.',
+      he: 'האתר הציבורי של החברה, שנבנה מחדש במקום אתר WordPress ישן, עם מערכת ניהול תוכן משלו. עמוד הבית הוא נסיעת אוטובוס רציפה בתלת-ממד שמתקדמת עם הגלילה: דרך השירותים, הצי ומפת הארץ, ועד כפתור ההזמנה. שאר העמודים באותו מראה.',
     },
     facts: [
       {
@@ -173,15 +173,15 @@ export const projects: Entry[] = [
       {
         k: 'WHAT I OWN',
         v: {
-          en: 'The new look and the 3D ride, built in December 2026. The platform and the page texts are shared work with the team.',
-          he: 'המראה החדש והנסיעה בתלת-ממד, שנבנו בדצמבר 2026. הפלטפורמה והטקסטים הם עבודה משותפת עם הצוות.',
+          en: 'All of it, since July 2026: the API, the content management, the accessibility tools, the design and the 3D ride.',
+          he: 'הכל, מאז יולי 2026: ה-API, מערכת ניהול התוכן, כלי הנגישות, העיצוב והנסיעה בתלת-ממד.',
         },
       },
       {
         k: 'EVIDENCE',
         v: {
-          en: 'Live, and the way new customers find the company.',
-          he: 'באוויר, והדרך שבה לקוחות חדשים מוצאים את החברה.',
+          en: 'Live at hasaot.co.il · 83 backend tests.',
+          he: 'באוויר בכתובת hasaot.co.il · 83 בדיקות בצד השרת.',
         },
       },
     ],
