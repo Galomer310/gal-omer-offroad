@@ -18,6 +18,7 @@ export interface Bilingual {
 export type Status =
   | 'production'   // running for someone who is not me
   | 'live'         // deployed and reachable
+  | 'code'         // the code is public, the demo is not running
   | 'internship'   // real work, private code
   | 'private'      // built and tested, for a closed circle, not public
   | 'daily'        // a technology I use constantly
@@ -59,6 +60,7 @@ export interface Entry {
 export const STATUS_LABEL: Record<Status, Bilingual> = {
   production: { en: 'IN PRODUCTION', he: 'בייצור' },
   live: { en: 'LIVE', he: 'חי' },
+  code: { en: 'CODE', he: 'קוד' },
   internship: { en: 'INTERNSHIP', he: 'התמחות' },
   private: { en: 'PRIVATE', he: 'פרטי' },
   daily: { en: 'DAILY', he: 'יומיומי' },
